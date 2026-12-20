@@ -381,6 +381,16 @@ textarea{line-height:1.5;resize:vertical;margin-bottom:.4rem}
 .spot .druck[viewBox="0 0 200 170"]{max-width:10.5rem}
 .ab p{margin:0 0 .7rem;line-height:1.4}.ab h4{font:700 1.5rem/1.1 var(--dis);margin:0 0 .7rem}
 .gr-um{display:none;font-weight:600}
+.steck{display:grid;grid-template-columns:5.6rem 1fr;margin:0 0 .6rem;line-height:1.35}
+.steck dt,.steck dd{margin:0;padding:.5rem 0;border-bottom:1px solid var(--zart)}
+.steck dt{font-weight:700;padding-right:.6rem}
+.fazit{background:var(--tg);padding:.75rem .9rem;line-height:1.42}
+.abfr{display:inline-flex;align-items:center;min-height:44px;margin:.15rem 0 -.7rem;padding:0;background:none;border:0;color:inherit;font:600 1rem/1.2 var(--txt);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.abdeck .wl{background:var(--zart);color:transparent!important;border-radius:2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.abdeck .wl *{color:transparent!important}
+.abdeck .wl.auf{background:var(--tg);color:inherit!important;cursor:auto}
+.abdeck .wl.auf *{color:inherit!important}
+.abdeck .wl:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
 .paar,.nat2,.ka,.stz,.reiter{hyphens:auto;hyphenate-limit-chars:9 4 4}
 .reiter button{min-width:0}
 .nk{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 6px 1.4rem 0}
@@ -1077,6 +1087,7 @@ const strahl = (...p) => `<ol class="strahl">${p.map(([a, b]) => `<li><time>${a}
 const zwei = (fa, ta, la, fb, tb, lb) => `<div class="zwei paar"><div class="feld t-${fa}"><h4>${ta}</h4>${la}</div><div class="feld t-${fb}"><h4>${tb}</h4>${lb}</div></div>`;
 const tab = (kopf, zeilen) => `<div class="scroll"><table class="tab"><thead><tr>${kopf.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${zeilen.map(z => `<tr>${z.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const H = (h, s, x, m = [], o = {}) => ({ h, s, x, m, ...o });
+const wl = x => `<span class="wl">${x}</span>`; // Antwort, die man zum Abfragen abdecken kann
 const E = { e: 1 };
 
 const THEMEN = {
@@ -1290,29 +1301,69 @@ const KAP = [
   dran: ['b7'] },
 
 /* ------------------------------------------------------------------ 10 */
-{ id: 'k10', nr: 10, th: 2, f: 'gruen', min: 8, bild: 'eisen', jahr: '1866–1871', t: 'Mit Blut und Eisen',
+{ id: 'k10', nr: 10, th: 2, f: 'gruen', min: 15, bild: 'eisen', jahr: '1862–1871', t: 'Mit Blut und Eisen',
   reim: ['Mit Blut und Eisen, ohne Wahl,', 'entsteht das Reich im Spiegelsaal.'],
-  kurz: 'Bismarck schafft die Einheit. Nicht mit Reden, sondern mit Kriegen.',
+  kurz: 'Wer war Bismarck, und wie hat er Deutschland geeint? Mit Kriegen statt mit Reden.',
   story: '<b>Bismarck</b> schafft die Einheit, mit Kriegen statt mit Reden. Am Ende wird in Versailles das <b>Kaiserreich</b> ausgerufen.',
   hp: [
-    H('Bismarcks Rezept', '24', spot('otto', 'gruen') + zit('Nicht durch Reden und Majoritätsbeschlüsse … sondern durch Eisen und Blut.', 'Otto von Bismarck, 30. September 1862') + '<p><b>Bismarck</b> regiert als Ministerpräsident in Preußen. Der Satz ist ein Seitenhieb auf die Paulskirche. Die Einheit kommt jetzt <b>„von oben“</b>.</p>', [
-      ['+Das ganze Zitat', zit('Nicht durch Reden und Majoritätsbeschlüsse werden die großen Fragen der Zeit entschieden – das ist der große Fehler von 1848 und 1849 gewesen –, sondern durch Eisen und Blut.', 'Bismarck, 30. September 1862') + '<p>Daraus wurde die Formel „Blut und Eisen“, die Überschrift deines Arbeitsblatts.</p>']], E),
-    H('1866: Krieg gegen Österreich', '24', '<p>Dein leeres Arbeitsblatt, Teil 1. Erst überlegen, dann antippen.</p>{{w:arbeitsblatt:1}}', [
-      ['~Das ganze Blatt zum Abschreiben', '<p>Die Lösungen folgen dem ZDF-Film, der auf deinem Blatt genannt ist, und dem Begleitmaterial dazu.</p>{{w:blattganz}}']], E),
-    H('Krieg per Schere: die Emser Depesche', '24', '{{w:depesche}}', [
-      ['+Und dann?', '<p>Frankreich fühlt sich gedemütigt und erklärt am <b>19. Juli 1870</b> den Krieg. Damit steht es als Angreifer da, und die <b>Schutz- und Trutzbündnisse</b> greifen: Die süddeutschen Staaten kämpfen an Preußens Seite.</p>']], E),
-    H('1870/71: Krieg gegen Frankreich', '24', '<p>Arbeitsblatt, Teil 2.</p>{{w:arbeitsblatt:2}}', [
-      ['+Warum streiten sie um ein Wort?', zwei('blau', 'König Wilhelm will', '<p class="titel">„Kaiser von Deutschland“</p><p class="kl">Klingt, als gehöre ihm das ganze Land. Das würde die anderen Fürsten kränken.</p>', 'gold', 'Bismarck will', '<p class="titel">„Deutscher Kaiser“</p><p class="kl">Klingt nach einem Ersten unter den Fürsten. Damit können auch die Süddeutschen leben.</p>') + '<p>Am 18. Januar 1871 umgeht der Großherzog von Baden das Problem und lässt einfach „Kaiser Wilhelm“ hochleben. In der Verfassung steht später „Deutscher Kaiser“.</p>']], E),
+    H('Wer war Bismarck?', '24, 25', spot('otto', 'gruen') + `<dl class="steck">
+      <dt>Name</dt><dd>Otto von Bismarck, 1815 bis 1898</dd>
+      <dt>Herkunft</dt><dd>preußischer Adliger, Gutsbesitzer (ein „Junker“)</dd>
+      <dt>Haltung</dt><dd>konservativ und königstreu, gegen Revolution und Demokratie</dd>
+      <dt>Ämter</dt><dd>ab ${wl('<b>1862</b> Ministerpräsident von Preußen')}, ${wl('<b>1871 bis 1890</b> erster Reichskanzler')}. Dabei bleibt er preußischer Ministerpräsident (Personalunion).</dd>
+      <dt>Ziel</dt><dd>Deutschland ${wl('unter <b>Preußens Führung</b> einen, ohne Österreich')}</dd>
+      <dt>Spitzname</dt><dd>„der Eiserne Kanzler“</dd></dl><p class="kl">Lebensdaten, Herkunft, Haltung und Spitzname sind ergänzt.</p>`, [], E),
+    H('Sein Rezept: Eisen und Blut', '24', zit('Nicht durch Reden und Majoritätsbeschlüsse werden die großen Fragen der Zeit entschieden – das ist der große Fehler von 1848 und 1849 gewesen –, sondern durch Eisen und Blut.', 'Bismarck vor Abgeordneten in Preußen, 30. September 1862') +
+      ul(`<b>„Reden und Majoritätsbeschlüsse“</b> meint ${wl('die Paulskirche 1848/49')}: Sie hat diskutiert und abgestimmt und ist gescheitert.`, `<b>„Eisen und Blut“</b> meint ${wl('Waffen und Soldaten, also Krieg')}.`, `Die Botschaft: Die Einheit kommt nicht vom Volk, sondern ${wl('<b>„von oben“</b>, durch die Macht Preußens')}.`) +
+      '<p class="kl">Daraus wurde die Formel „Blut und Eisen“, die Überschrift deines Arbeitsblatts. Hintergrund <i>(ergänzt)</i>: Das preußische Parlament verweigert gerade das Geld für eine größere Armee. Bismarck regiert danach jahrelang ohne genehmigten Haushalt weiter.</p>', [], E),
+    H('Drei Kriege, ein Ziel', '24', '<p>Bismarck setzt sein Rezept um. Jeder Krieg ist ein Schritt zur Einheit unter Preußen.</p>' + strahl(
+      ['1864', `${wl('<b>Gegen Dänemark</b>')}, zusammen mit Österreich. Es geht um Schleswig und Holstein. Der Streit um die Beute führt zum nächsten Krieg.`],
+      ['1866', `${wl('<b>Gegen Österreich.</b>')} Preußen siegt, Österreich ist aus Deutschland draußen.`],
+      ['1870/71', `${wl('<b>Gegen Frankreich</b>')}, zusammen mit den süddeutschen Staaten. Danach wird das Kaiserreich gegründet.`]) + '<p class="kl">Auf deinem Arbeitsblatt stehen nur 1866 und 1870/71. 1864 ist ergänzt.</p>', [], E),
+    H('1866: Krieg gegen Österreich', '24', '<p>Preußen und Österreich streiten, wer in Deutschland das Sagen hat. <i>(ergänzt)</i></p>' +
+      `<p class="gr">3. Juli 1866: Schlacht bei ${wl('Königgrätz')}</p><p>Preußen siegt dank zweier moderner Techniken:</p>` +
+      zwei('blau', wl('Eisenbahn'), '<p>bringt die Truppen <b>schnell</b> an die Front</p>', 'gold', wl('Zündnadel&shy;gewehr'), '<p>schnell nachladen, <b>sogar im Liegen</b></p>'), [], E),
+    H('Nach dem Sieg: Bismarck gegen den König', '24', '<p>Was soll mit dem besiegten Österreich passieren?</p>' +
+      zwei('gold', 'Bismarck will', ul(wl('Österreich schonen'), 'keine Gebiete für Preußen', wl('schnell Frieden schließen')), 'blau', 'König Wilhelm will', ul(wl('Österreich schwächen'), 'Gebiete abnehmen', wl('weiterkämpfen'), 'als Sieger in Wien einziehen')) +
+      `<p><b>Bismarck setzt sich durch.</b> Warum? Er braucht Österreich ${wl('später als Partner')}. Typisch Bismarck: Er denkt schon an den nächsten Schritt.</p>`),
+    H('Das Ergebnis von 1866', '24', gross(
+      ['Der Deutsche Bund wird aufgelöst.', `Österreich ist draußen. Die Lösung wird ${wl('<b>kleindeutsch</b>')}.`],
+      ['Preußen gründet den Norddeutschen Bund.', `Alle Staaten ${wl('nördlich des Mains')}, unter Preußens Führung.`],
+      ['Der Süden bindet sich an Preußen.', `Mit Bayern, Württemberg und Baden schließt Preußen ${wl('<b>Schutz- und Trutzbündnisse</b>')}. Das heißt: Im Krieg kämpfen sie an Preußens Seite.`])),
+    H('1870: Streit mit Frankreich', '24', '<p>Diesmal geht es um Spanien. Drei Hintergründe:</p>' + gross(
+      ['Spaniens Thron ist frei.', `Kandidat ist ein ${wl('<b>Hohenzoller</b>, ein Verwandter des preußischen Königs')}.`],
+      ['Frankreich fürchtet eine Umklammerung.', `Preußen im Osten, ein Hohenzoller in Spanien im Süden: ${wl('Der Nachbar wird zu stark.')}`],
+      ['Bismarck braucht einen gemeinsamen Gegner.', `Gegen Frankreich ${wl('ziehen auch die Süddeutschen mit')}. So wächst Deutschland zusammen.`]) +
+      '<p class="kl">Der Prinz verzichtet zwar am Ende. Frankreich will aber noch mehr. <i>(ergänzt)</i></p>'),
+    H('Krieg per Schere: die Emser Depesche', '24', '{{w:depesche}}' + `<p><b>Bismarck kürzt</b> das Telegramm und gibt es an die Presse. Nichts ist erfunden, aber jetzt klingt es wie eine ${wl('<b>schroffe Abfuhr</b>')}. Dann geht es schnell:</p>` +
+      `<div class="kette t-rot"><ol><li>Frankreich fühlt sich ${wl('gedemütigt')}.</li><li>Am <b>19. Juli 1870</b> ${wl('erklärt Frankreich den Krieg')}.</li><li>Damit steht Frankreich als ${wl('Angreifer')} da.</li><li>Die ${wl('Schutz- und Trutzbündnisse')} greifen: Die Süddeutschen kämpfen mit.</li></ol></div>`, [], E),
+    H('Sieg und Streit um den Titel', '24', `<p>Die deutschen Truppen sind überlegen. Schon im September 1870 gerät Frankreichs Kaiser Napoleon III. bei Sedan in Gefangenschaft. <i>(ergänzt)</i></p><p>Jetzt soll ein Kaiserreich entstehen. Problem: ${wl('der Kaisertitel')}.</p>` +
+      zwei('blau', 'König Wilhelm will', `<p class="titel">${wl('„Kaiser von Deutschland“')}</p><p class="kl">Klingt, als gehöre ihm das ganze Land. Das kränkt die anderen Fürsten.</p>`, 'gold', 'Bismarck will', `<p class="titel">${wl('„Deutscher Kaiser“')}</p><p class="kl">Klingt nach dem Ersten unter den Fürsten. Damit können alle leben.</p>`) +
+      '<p class="kl">Bei der Feier lässt der Großherzog von Baden einfach „Kaiser Wilhelm“ hochleben. In der Verfassung steht später „Deutscher Kaiser“. <i>(ergänzt)</i></p>', [], E),
+    H('18. Januar 1871: Versailles', '24', `<p>Im ${wl('<b>Spiegelsaal von Versailles</b>')}, dem Schloss der französischen Könige, wird Wilhelm zum <b>Deutschen Kaiser</b> ausgerufen.</p>` +
+      ul(`Der Ort liegt ${wl('mitten im besiegten Frankreich')}: eine Demütigung für die Franzosen. <i>(ergänzt)</i>`, `Im Saal stehen vor allem ${wl('Fürsten und Offiziere')}, kein Parlament. <i>(ergänzt)</i>`) +
+      `<p>Damit ist das <b>Deutsche Kaiserreich</b> gegründet. Auf deinem Arbeitsblatt heißt es ${wl('<b>2. Kaiserreich</b>')}. Das erste war das alte Heilige Römische Reich, das 1806 endete.</p>`, [], E),
+    H('Ein Fürst bietet die Krone an', '24, 26', `<p>Die Kaiserkrone trägt ${wl('König <b>Ludwig II. von Bayern</b>')} an, im Namen der Fürsten. Den Brief dazu hat Bismarck vorgeschrieben. <i>(ergänzt)</i></p><p>Was bekommt Ludwig dafür?</p>` +
+      gross(['Geld', wl('geheime Zahlungen in Millionenhöhe')], ['Sonderrechte für Bayern', wl('eigene Armee im Frieden, Biersteuer, Bahn und Post (Reservatrechte)')]) +
+      `<p class="fazit">Vergleich mit 1849: Damals kam die Krone ${wl('vom Volk')}, und der König lehnte ab. Jetzt kommt sie ${wl('von einem Fürsten')}. <b>Das ist Einheit „von oben“.</b></p>`, [], E),
     H('Von unten oder von oben?', '21, 24', tab(['', '1848/49: von unten', '1871: von oben'], [
-        ['Wer handelt?', 'gewählte Nationalversammlung', 'Bismarck und die Fürsten'],
-        ['Mit welchen Mitteln?', 'Reden, Abstimmungen', 'Kriege und Verträge'],
-        ['Wer bietet die Krone an?', 'Abgeordnete', 'ein Fürst: Ludwig II. von Bayern'],
-        ['Ergebnis', 'gescheitert', 'Kaiserreich gegründet']]), [
-      ['+Gemeinsamkeit und Ort', '<p>Beide Male ist die Lösung <b>kleindeutsch</b>, also ohne Österreich. 1848/49 tagt man in der Frankfurter Paulskirche, 1871 wird der Kaiser im Spiegelsaal von Versailles ausgerufen, mitten im besiegten Frankreich.</p>'],
-      ['+Ironie der Geschichte', '<p>Der Offizier mit Pickelhaube, der in der Karikatur „Kein Blatt Papier“ hilft, die Tür gegen das Volk zuzudrücken, gilt als Prinz <b>Wilhelm</b>, der Bruder des Königs. Genau dieser Wilhelm wird 1871 Kaiser. Die Krone bekommt er so, wie sein Bruder sie 1849 haben wollte: von den Fürsten.</p>']], E),
+        ['Wer handelt?', wl('gewählte Nationalversammlung'), wl('Bismarck und die Fürsten')],
+        ['Mit welchen Mitteln?', wl('Reden, Abstimmungen'), wl('Kriege und Verträge')],
+        ['Wer bietet die Krone an?', wl('Abgeordnete'), wl('ein Fürst: Ludwig II. von Bayern')],
+        ['Wo?', 'Paulskirche, Frankfurt', 'Spiegelsaal, Versailles'],
+        ['Grundrechte?', wl('ja, eigener Katalog'), wl('nein')],
+        ['Ergebnis', wl('gescheitert'), wl('Kaiserreich gegründet')]]) +
+      `<p><b>Gemeinsam:</b> Beide Male ist die Lösung ${wl('<b>kleindeutsch</b>')}, mit einem Kaiser aus Preußen.</p><p class="kl"><b>Ironie der Geschichte</b> <i>(ergänzt)</i>: Der Offizier mit Pickelhaube, der in der Karikatur „Kein Blatt Papier“ die Tür gegen das Volk zudrückt, gilt als Prinz Wilhelm. Genau er wird 1871 Kaiser, und die Krone bekommt er so, wie sein Bruder sie 1849 haben wollte: von den Fürsten.</p>`, [], E),
+    H('Was macht Bismarck aus?', '', gross(
+      ['Realpolitik', `Er rechnet mit ${wl('Macht und Interessen, nicht mit Idealen')}. Sein Ziel: Preußen stärken und Deutschland unter Preußen einen.`],
+      ['Krieg als Werkzeug', `Drei Kriege, aber ${wl('mit Maß')}: Österreich wird geschont, weil er es später braucht.`],
+      ['Diplomatie und List', `${wl('Bündnisse mit dem Süden, die gekürzte Emser Depesche, der Kompromiss beim Titel, Geld für Ludwig II.')}`],
+      ['Einheit ohne Volk', `Das Reich entsteht ${wl('„von oben“')}. Preußen bestimmt, Grundrechte fehlen.`]) +
+      '<p class="fazit"><b>Fazit-Satz für die Klausur:</b> Bismarck erreichte 1871, was 1848/49 gescheitert war: die Einheit. Aber „von oben“, durch Kriege und Absprachen unter Fürsten. Die Freiheit blieb dabei auf der Strecke.</p><p class="kl">Nicht in deinem Heft und deshalb wohl nicht nötig: Bismarcks Politik als Kanzler nach 1871, etwa Kulturkampf, Sozialistengesetz und Sozialversicherung.</p>', [
+      ['~Dein Arbeitsblatt, ausgefüllt zum Abschreiben', '<p>Die Lösungen folgen dem ZDF-Film, der auf deinem Blatt genannt ist, und dem Begleitmaterial dazu. Inhaltlich steht alles schon in den Häppchen dieses Kapitels.</p>{{w:blattganz}}']], { hk: 'Zusammenfassung des Kapitels' }),
   ],
-  merke: ['<b>1866:</b> Sieg über Österreich bei Königgrätz (Eisenbahn, Zündnadelgewehr). Ende des Deutschen Bundes, Norddeutscher Bund unter Preußen.', '<b>1870/71:</b> Emser Depesche, Krieg gegen Frankreich, gemeinsam mit den süddeutschen Staaten.', '<b>18. Januar 1871:</b> Kaiserproklamation in Versailles. Einheit „von oben“, kleindeutsch.'],
-  esel: 'Bismarcks drei Kriege: <b>D</b>as <b>ö</b>ffnet <b>F</b>ronten = <b>D</b>änemark (1864), <b>Ö</b>sterreich (1866), <b>F</b>rankreich (1870/71). Auf deinem Arbeitsblatt kommen nur die letzten zwei vor.',
+  merke: ['<b>Bismarck:</b> ab 1862 preußischer Ministerpräsident, 1871 bis 1890 erster Reichskanzler. Realpolitik: Einheit „von oben“ durch „Eisen und Blut“.', '<b>1866:</b> Sieg über Österreich bei Königgrätz (Eisenbahn, Zündnadelgewehr). Bismarck schont Österreich. Ende des Deutschen Bundes, Norddeutscher Bund unter Preußen, Schutz- und Trutzbündnisse mit dem Süden.', '<b>1870:</b> Hohenzoller als Kandidat für Spanien, Emser Depesche, Frankreich erklärt den Krieg, die Süddeutschen kämpfen mit.', '<b>18. Januar 1871:</b> Kaiserproklamation in Versailles. Ludwig II. trägt die Krone an (Geld, Sonderrechte). Titel „Deutscher Kaiser“. Einheit „von oben“, kleindeutsch.'],
+  esel: 'Bismarcks drei Kriege: <b>D</b>as <b>ö</b>ffnet <b>F</b>ronten = <b>D</b>änemark (1864), <b>Ö</b>sterreich (1866), <b>F</b>rankreich (1870/71).<br>Bismarcks Werkzeuge: <b>K</b>rieg, <b>L</b>ist, <b>G</b>eld. Merksatz: <b>K</b>anzler <b>l</b>iebt <b>G</b>old.',
   dran: ['c1', 'c5'] },
 
 /* ------------------------------------------------------------------ 11 */
@@ -1736,20 +1787,6 @@ W.urteil = el => {
 };
 
 /* ---- Kapitel 10 ---- */
-const BLATT = [
-  ['Vorspiel 1866: Welcher Krieg, welche Schlacht?', 'Krieg gegen <b>Österreich</b>, Schlacht bei <b>Königgrätz</b> (3. Juli)'],
-  ['Warum siegt Preußen? Eisenbahn und\u00a0…?', '<b>Zündnadelgewehr:</b> schnelles Nachladen, sogar im Liegen. Die Eisenbahn bringt die Truppen schnell ans Ziel.'],
-  ['Was will <b>Bismarck</b> danach?', 'Österreich <b>schonen</b>, keine Gebiete wegnehmen, schnell Frieden schließen. Er braucht es später als Partner.'],
-  ['Was will <b>König Wilhelm</b>?', 'Österreich deutlich <b>schwächen</b>, Gebiete abnehmen, weiterkämpfen und als Sieger in Wien einziehen.'],
-  ['Was ist das Ergebnis?', 'Der Deutsche Bund wird aufgelöst, Österreich scheidet aus (<b>kleindeutsch</b>). Preußen führt den neuen <b>Norddeutschen Bund</b>. Dazu kommen <b>Schutz- und Trutzbündnisse</b> mit den süddeutschen Staaten.'],
-  ['Was hat Spanien damit zu tun?', 'Ein <b>Hohenzoller</b>, also ein Verwandter des preußischen Königs, soll König von Spanien werden.'],
-  ['Was fürchtet Frankreich?', '<b>Umklammerung</b> und einen zu starken Nachbarn'],
-  ['Was hat Bismarck von dem Streit?', 'Einen <b>gemeinsamen Gegner</b>. So gewinnt er die Süddeutschen.'],
-  ['Was ist der Anlass des Krieges?', 'Die <b>Emser Depesche</b>, von Bismarck gekürzt (Juli 1870)'],
-  ['Problem vor der Ausrufung des Kaiserreichs?', 'Der <b>Kaisertitel</b>. Bismarck will „Deutscher Kaiser“, König Wilhelm will „Kaiser von Deutschland“.'],
-  ['Was geschieht am 18. Januar 1871?', 'Ausrufung des zweiten Kaiserreichs im <b>Spiegelsaal von Versailles</b>'],
-  ['Wer trägt die Krone an, und wofür?', '<b>Ludwig II. von Bayern.</b> Er bekommt Geld (geheime Zahlungen in Millionenhöhe) und Sonderrechte für Bayern.']];
-W.arbeitsblatt = (el, teil) => klapp(el, (teil === '1' ? BLATT.slice(0, 5) : BLATT.slice(5)).map(([a, b]) => ['', a, b]), { fb: 'gruen' });
 W.blattganz = el => el.innerHTML = `<div class="ab"><h4>Mit Blut und Eisen</h4>
   <p><b>Das Vorspiel:</b> 1866, Krieg gegen Österreich, Schlacht bei Königgrätz (3. Juli)</p>
   <p><b>Sieg Preußens aufgrund von:</b> a) Eisenbahn (schneller Transport der Truppen), b) Zündnadelgewehr (schnelles Nachladen, sogar im Liegen)</p>
@@ -1938,6 +1975,10 @@ const KARTEN_ROH = [
   ['k12', 'B', 'Leibeigenschaft', 'Persönliche <b>Abhängigkeit</b> eines Bauern von seinem Herrn. Ab dem frühen 19. Jahrhundert abgeschafft (Preußen 1807, Bayern 1808).'],
   ['k12', 'Z', 'Warum ziehen die Bauern in die Stadt?', 'Höfe sind <b>unrentabel</b>, die <b>Ablöse</b> an den Grundherrn ist zu hoch.'],
   ['k12', 'B', 'Landflucht und Urbanisierung', '<b>Landflucht:</b> Abwanderung vom Land. <b>Urbanisierung:</b> Wachstum der Städte. Folge: zum Beispiel <b>Slumbildung</b>.'],
+  // später ergänzt: immer hinten anhängen, damit gespeicherte Karten ihre Nummer behalten
+  ['k10', 'B', 'Realpolitik', 'Politik, die mit <b>Macht und Interessen</b> rechnet statt mit Idealen. Typisch für <b>Bismarck</b>.'],
+  ['k10', 'Z', 'Was macht Bismarck aus?', '<b>Realpolitik</b>, <b>Krieg</b> als Werkzeug (aber mit Maß), <b>Diplomatie und List</b> (Emser Depesche, Geld für Ludwig II.), Einheit <b>ohne Volk</b>, „von oben“.'],
+  ['k10', 'Z', 'Bismarcks drei Kriege?', '<b>1864</b> gegen Dänemark (mit Österreich), <b>1866</b> gegen Österreich, <b>1870/71</b> gegen Frankreich.'],
 ];
 const KARTEN = KARTEN_ROH.map(([k, a, v, r], i) => ({ id: 'c' + i, k, a, v, r }));
 const KART_ART = { B: 'Begriff', D: 'Datum', P: 'Person', Z: 'Zusammenhang' };
@@ -2708,7 +2749,7 @@ function leinwand(o) {
     <div class="le-fuss"><div>${o.links ? `<a class="kn hell" href="#${o.links[0]}">${o.links[1]}</a>` : ''}<a class="kn" id="weiter" href="#${o.rechts[0]}">${o.rechts[1]}</a></div></div>`;
   tasten = e => { if (e.target.matches('input,textarea,select') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') location.hash = o.rechts[0]; if (e.key === 'ArrowLeft' && o.links) location.hash = o.links[0]; };
 }
-const herkunft = s => s.s ? `<p>Heft S. ${s.s.replace(', Schaubild', ' und dein Schaubild. Tippe ein Kästchen an.')}${s.e ? ', mit Ergänzungen' : ''}</p>` : s.e ? '<p>ergänzt, steht nicht im Heft</p>' : '';
+const herkunft = s => s.hk ? `<p>${s.hk}</p>` : s.s ? `<p>Heft S. ${s.s.replace(', Schaubild', ' und dein Schaubild. Tippe ein Kästchen an.')}${s.e ? ', mit Ergänzungen' : ''}</p>` : s.e ? '<p>ergänzt, steht nicht im Heft</p>' : '';
 const HERK = { '!': ['heftf', 'Fehler im Heft'], '+': ['', 'ergänzt'], '~': ['', 'aus dem Heft, mit Ergänzungen'] };
 const genauer = (m, auf) => m.length ? `<div class="mehr">${auf ? '' : '<p class="kl">Zum Vertiefen</p>'}${m.map(([t, x]) => { const [c, l] = HERK[t[0]] || ['', 'aus dem Heft'], tt = HERK[t[0]] ? t.slice(1) : t; return `<details class="profi ${c}" ${auf ? 'open' : ''}><summary><span>${tt}<small class="her">${l}</small></span></summary><div>${mitWidgets(x)}</div></details>`; }).join('')}</div>` : '';
 const FRAG = '<details class="profi"><summary><span>Noch etwas unklar? Frag Claude</span></summary><div id="frag"></div></details>';
@@ -2724,7 +2765,8 @@ function kapitelSeite(k, i) {
       <p><a class="lk" href="#lesen-${k.id}">Lieber alles auf einer Seite lesen</a></p></article>`;
   } else if (i <= n) {
     const s = k.hp[i - 1], bild = (s.x.match(/^<div class="spot[^"]*">[\s\S]*?<\/svg><\/div>/) || [''])[0]; // ein Bild am Anfang rutscht in den farbigen Kopf
-    o.html = `<header class="le-kopf f-${k.f}"><div><h1>${s.h}</h1>${herkunft(s)}</div>${bild}</header><article class="wand">${mitWidgets(s.x.slice(bild.length))}${genauer(s.m)}</article>`;
+    const ab = /class="wl"/.test(s.x) ? '<button type="button" class="abfr" aria-pressed="false">Selbst abfragen</button>' : '';
+    o.html = `<header class="le-kopf f-${k.f}"><div><h1>${s.h}</h1>${herkunft(s)}${ab}</div>${bild}</header><article class="wand">${mitWidgets(s.x.slice(bild.length))}${genauer(s.m)}</article>`;
   } else if (i === n + 1) {
     o.html = `<header class="le-kopf f-${k.f}"><div><h1>Merkzettel</h1><p>Das solltest du am Montag noch wissen.</p></div></header><article class="wand"><ul class="mz">${k.merke.map(x => `<li>${x}</li>`).join('')}</ul>${esel(k.esel)}${FRAG}</article>`;
   } else if (i === n + 2) {
@@ -3094,6 +3136,12 @@ $('#nav').innerHTML = `<b class="marke">Michel, wach auf!</b>` + [['start', 'sta
 $('#zurueck').innerHTML = icon('zurueck', 24) + '<span></span>';
 /* Wenn sich eine Etappe öffnet, klappt die andere zu: die angetippte Zeile im Blick behalten */
 document.addEventListener('click', e => { const x = e.target.closest('.etappe>summary'); if (x) setTimeout(() => inSicht(x), 40); });
+/* Selbst abfragen: wichtige Antworten abdecken, einzeln wieder aufdecken */
+const deck = an => { const b = $('.le-blatt'), k = $('.abfr'); if (!b || !k) return; b.classList.toggle('abdeck', an); k.setAttribute('aria-pressed', an); k.textContent = an ? 'Alles wieder zeigen' : 'Selbst abfragen';
+  $$('.wl', b).forEach(w => { w.classList.remove('auf'); if (an) { w.setAttribute('role', 'button'); w.tabIndex = 0; w.setAttribute('aria-label', 'Antwort aufdecken'); } else { w.removeAttribute('role'); w.removeAttribute('tabindex'); w.removeAttribute('aria-label'); } }); };
+const aufdecken = w => { w.classList.add('auf'); w.removeAttribute('aria-label'); w.removeAttribute('role'); w.removeAttribute('tabindex'); };
+document.addEventListener('click', e => { if (e.target.closest('.abfr')) deck(e.target.closest('.abfr').getAttribute('aria-pressed') !== 'true'); else { const w = e.target.closest('.abdeck .wl:not(.auf)'); if (w) { e.preventDefault(); aufdecken(w); } } });
+document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('.abdeck .wl:not(.auf)'); if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); aufdecken(w); } });
 /* Nach einem Update lädt die Seite neu: Ort, Scrollstand und Eingaben zurückholen */
 const hot = window.claude && window.claude.hot; let gebootet = false;
 hot?.snapshot?.(() => ({ h: location.hash, y: Math.round(scrollY), o: $$('#ansicht details').flatMap((d, i) => d.open ? [i] : []), f: $$('textarea,input:not([type=checkbox])').filter(e => e.id && e.value).map(e => [e.id, e.value]) }));
